@@ -4,6 +4,8 @@
 
 A small system for structured text, data analysis, and reports that can be deployed as a real, networked personal cloud. Implementation target is Plan 9 / 9front so that networking, authentication, and remote access come from 9P rather than from additional software layers.
 
+It is an Org-mode analogue in capability (structured notes, embedded computation, tables/data, outlines, and report generation in one environment), but it is not an Org-mode clone. Structure, interaction, and extension follow Acme and Plan 9 conventions instead of Emacs outline markup and Babel.
+
 ## Coding style and philosophy
 
 Code and design follow the intersection of suckless, 9front, and OpenBSD-adjacent values:
@@ -15,6 +17,7 @@ Code and design follow the intersection of suckless, 9front, and OpenBSD-adjacen
 - **Explicit over magic.** Behavior should be obvious from reading the code and the file layout. Avoid clever indirection.
 - **Correct and restrained.** OpenBSD-style caution: simple, auditable, and resistant to feature creep. Suckless-style refusal to add options “just in case.”
 - **Composable.** Tools should work in pipelines and with Acme selections. Output should be usable as input to other tools.
+- **Acme-native interaction.** Prefer selections, plumbing, and the tag over new UI or markup parsers. The editor is already the interface.
 
 These constraints apply to both the tools themselves and to the conventions they rely on.
 
@@ -27,10 +30,11 @@ These constraints apply to both the tools themselves and to the conventions they
 
 ## Core model
 
-- Projects are directories containing notes, data files, and generated output.
+- Projects are directories containing notes, data files, and generated output. Hierarchy is the filesystem, not an outline parser.
 - Data is plain text or simple structured text (fixed records, delimited tables, etc.).
-- Operations (scan, aggregate, format, report) are short programs or rc scripts invoked via Acme plumbing or direct execution.
-- The “interface” is Acme (or Acme-style interaction). There is no separate GUI application.
+- Operations (scan, aggregate, format, report) are short programs or rc scripts invoked via Acme plumbing, the tag, or direct execution on selections.
+- “Sections,” outlines, and literate interleaving emerge from file naming, directory structure, and Acme’s ability to operate on any text, not from special markup.
+- The interface is Acme. There is no separate GUI application and no requirement to parse Org-style syntax.
 - Persistence and distribution are just the filesystem + 9P.
 
 ## Relationship to pico-cloud
@@ -39,18 +43,19 @@ Nano-cloud is the slightly larger, networked sibling of pico-cloud:
 - pico-cloud stays inside Forth blocks and targets freestanding / CollapseOS / Dusk environments.
 - nano-cloud uses ordinary files and Plan 9’s network model so it can be mounted and used remotely with almost no extra code.
 
-Both aim for high power-per-line and avoid conventional office suites.
+Both aim for high power-per-line and avoid conventional office suites. Both provide Org-mode-like capabilities without cloning Org-mode’s implementation.
 
 ## Minimum viable features
 
-- Directory layout convention for a project.
-- A few helper commands or plumbing rules for common data and reporting tasks.
-- Example that shows creating a note, adding a small data file, running a calculation or aggregation, and producing a report.
+- Directory and file naming conventions that support mixed notes + data + generated output.
+- A few helper commands or Acme plumbing rules for common data and reporting tasks (usable on selections).
+- Example project tree that demonstrates a note, a small data file, a calculation or aggregation, and a report.
 - Documentation for exporting the project over 9P and mounting it from another machine (9front, drawterm, or other 9P client).
 
 ## Non-goals (prototype)
 
 - Full office-suite feature parity.
+- Org-mode syntax compatibility or an outline markup parser.
 - Web front-end.
 - Complex database or indexing beyond what short text tools can do.
 - Anything that requires a large external runtime on the 9front host.
@@ -58,7 +63,7 @@ Both aim for high power-per-line and avoid conventional office suites.
 
 ## Next steps
 
-1. Define the project directory layout and a couple of example files.
-2. Write the first small rc or C helpers (or pure Acme plumbing), keeping each under a few dozen lines.
+1. Define the project directory and file conventions (no special markup required).
+2. Write the first small rc or C helpers (or pure Acme plumbing), keeping each under a few dozen lines and operable on selections.
 3. Document a minimal 9front setup and 9P export/mount workflow.
 4. Test the round-trip: edit on one machine, mount and view/report on another.
