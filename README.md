@@ -4,6 +4,8 @@ Minimal Plan 9 / 9front-based system for structured text, data work, and reports
 
 The goal is a small, coherent environment you can actually deploy as your own networked cloud: documents, data files, and generated reports live as ordinary files, manipulated through Acme and short tools, then exported over 9P so any authorized client can mount and use them as if they were local.
 
+Code and conventions follow suckless, 9front, and OpenBSD-adjacent principles: small clear programs, text as the universal interface, no unnecessary dependencies, and resistance to feature creep.
+
 ## Concept
 
 Plan 9 already provides the hard parts:
@@ -32,4 +34,4 @@ Both avoid conventional GUI office software and keep the environment itself as t
 
 Design starting point. No implementation yet.
 
-See `CONTEXT.md` for fuller design notes.
+See `CONTEXT.md` for fuller design notes and coding constraints.
