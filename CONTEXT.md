@@ -4,6 +4,20 @@
 
 A small system for structured text, data analysis, and reports that can be deployed as a real, networked personal cloud. Implementation target is Plan 9 / 9front so that networking, authentication, and remote access come from 9P rather than from additional software layers.
 
+## Coding style and philosophy
+
+Code and design follow the intersection of suckless, 9front, and OpenBSD-adjacent values:
+
+- **Small and clear.** Prefer the smallest program that does the job. Reject features that can be composed from existing tools.
+- **Do one thing well.** Each helper is a short, focused program or plumbing rule. No frameworks, no plugin systems, no configuration languages unless absolutely required.
+- **Text as the interface.** Prefer plain text, rc, and simple C. Avoid binary formats, complex serialization, and hidden state.
+- **No unnecessary dependencies.** Stay within the Plan 9 / 9front base system (rc, C, Acme, 9P tools). Do not pull in external libraries or runtimes.
+- **Explicit over magic.** Behavior should be obvious from reading the code and the file layout. Avoid clever indirection.
+- **Correct and restrained.** OpenBSD-style caution: simple, auditable, and resistant to feature creep. Suckless-style refusal to add options “just in case.”
+- **Composable.** Tools should work in pipelines and with Acme selections. Output should be usable as input to other tools.
+
+These constraints apply to both the tools themselves and to the conventions they rely on.
+
 ## Why Plan 9 / 9front
 
 - Network transparency is native: export a directory with `exportfs` and any client with credentials can mount it.
@@ -40,10 +54,11 @@ Both aim for high power-per-line and avoid conventional office suites.
 - Web front-end.
 - Complex database or indexing beyond what short text tools can do.
 - Anything that requires a large external runtime on the 9front host.
+- Configuration files, plugin systems, or optional features that expand the surface area.
 
 ## Next steps
 
 1. Define the project directory layout and a couple of example files.
-2. Write the first small rc or C helpers (or pure Acme plumbing).
+2. Write the first small rc or C helpers (or pure Acme plumbing), keeping each under a few dozen lines.
 3. Document a minimal 9front setup and 9P export/mount workflow.
 4. Test the round-trip: edit on one machine, mount and view/report on another.
